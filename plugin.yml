@@ -1,0 +1,27 @@
+name: BoskiMlot
+version: '${project.version}'
+main: pl.boskimlot.BoskiMlotPlugin
+api-version: '26.2'
+description: Boski Mlot - mlot Thora (loty, pioruny, rzut z powrotem, Gniew Burzy)
+authors: [BoskiMlot]
+
+commands:
+  boskimlot:
+    description: Daje BOSKI MLOT lub przeladowuje konfiguracje
+    usage: /<command> [gracz|reload]
+    aliases: [mlot]
+    permission: boskimlot.give
+
+permissions:
+  boskimlot.give:
+    description: Pozwala uzyc /boskimlot (dostac mlot)
+    default: op
+  boskimlot.give.others:
+    description: Pozwala dac mlot innemu graczowi
+    default: op
+  boskimlot.reload:
+    description: Pozwala przeladowac konfiguracje
+    default: op
+  boskimlot.use:
+    description: Pozwala uzywac zdolnosci i efektow mlota
+    default: true

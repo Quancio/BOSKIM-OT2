@@ -1,0 +1,59 @@
+name: Build BoskiMlot
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v4
+
+      - name: Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Kompilacja (.jar)
+        run: mvn -B -ntp clean package
+
+      - name: Spakowanie Resource Packa
+        run: |
+          cd resourcepack
+          zip -r ../BoskiMlot-ResourcePack.zip . -x '*.DS_Store'
+          cd ..
+          sha1sum BoskiMlot-ResourcePack.zip | tee BoskiMlot-ResourcePack.sha1
+
+      - name: Wynik - plugin .jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: BoskiMlot-plugin
+          path: target/BoskiMlot-*.jar
+
+      - name: Wynik - Resource Pack + SHA-1
+        uses: actions/upload-artifact@v4
+        with:
+          name: BoskiMlot-ResourcePack
+          path: |
+            BoskiMlot-ResourcePack.zip
+            BoskiMlot-ResourcePack.sha1
+
+      - name: Release (tylko przy tagu v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            target/BoskiMlot-*.jar
+            BoskiMlot-ResourcePack.zip
+            BoskiMlot-ResourcePack.sha1

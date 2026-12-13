@@ -1,0 +1,39 @@
+# ===== BoskiMlot - konfiguracja =====
+# Po zmianach wpisz /boskimlot reload.
+# UWAGA: "item.*" jest wpisywane w przedmiot w chwili jego tworzenia -
+# juz wydane mloty zachowaja stare wartosci (daj sobie nowy mlot).
+
+item:
+  attack-damage: 12.0          # bonus do obrazen wrecz (gracz ma bazowo 1.0; Sila II dodaje jeszcze +6)
+  attack-speed-modifier: -2.8  # modyfikator szybkosci ataku (bazowo 4.0 => 1.2 uderzenia/s)
+
+melee:
+  knockback: 1.4               # sila odrzutu w poziomie
+  knockback-vertical: 0.4      # podrzut
+
+throw:                         # zwykly PPM
+  damage: 14.0
+  range: 24.0                  # zasieg lotu "tam" (w kratkach)
+  speed: 1.5                   # kratek na tick
+  knockback: 1.2
+  knockback-vertical: 0.5
+  cooldown-seconds: 3.0        # liczony od momentu powrotu mlota do reki
+  hit-passive-mobs: true       # czy razi tez pokojowe moby (oswojone zwierzeta nigdy)
+
+flight:                        # Shift + PPM
+  duration-ticks: 50           # 20 ticków = 1 sekunda
+  speed: 1.1                   # wieksze wartosci moga wyzwalac anty-cheaty
+  up-bias: 0.3                 # "wyciaganie" lotu w gore
+  cooldown-seconds: 5.0
+
+storm:                         # Gniew Burzy: Shift + LPM
+  radius: 7.0
+  damage: 12.0
+  max-targets: 12
+  knockback: 0.9
+  knockback-vertical: 0.9
+  cooldown-seconds: 8.0
+  hit-passive-mobs: false      # false = tylko wrogie moby i gracze
+
+pvp:
+  hit-players: true            # dodatkowo wymaga wlaczonego PvP w swiecie; druzyny bez friendly-fire sa omijane
